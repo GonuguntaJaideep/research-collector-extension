@@ -1,0 +1,75 @@
+/*
+ * DESIGN TOKENS — copied from the ID Research Tool (app/src/app/tokens.css), same names and values.
+ * The extension has no build step, so it keeps its own copy: change the app's file first, then this one.
+ * Rule (as in the app): popup.css never hard-codes a colour, size or radius that belongs here.
+ */
+@font-face { font-family: "42dot Sans"; font-weight: 400; font-display: swap; src: url("../fonts/42dotSans-400.ttf"); }
+@font-face { font-family: "42dot Sans"; font-weight: 500; font-display: swap; src: url("../fonts/42dotSans-500.ttf"); }
+@font-face { font-family: "42dot Sans"; font-weight: 600; font-display: swap; src: url("../fonts/42dotSans-600.ttf"); }
+
+:root {
+  --font-sans: "42dot Sans", system-ui, sans-serif;
+
+  /* type: the app's sticky-note scale, which suits a small window */
+  --note-heading-size: 18px;
+  --note-heading-lh: 24px;
+  --note-heading-track: -0.02em;
+  --note-body-size: 16px;
+  --note-body-lh: 23px;
+  --note-small-size: 12px;
+  --note-small-lh: 16px;
+  --note-space: 12px;
+  --tag-pad-x: 12px;
+
+  /* surfaces and text */
+  --surface: #ffffff;
+  --ink-title: #3d3d3d;
+  --ink-body: #000000;
+  --ink-tag: #666666;
+  --ink-meta: #767676;
+  --link-blue: #3f68b8;
+
+  /* lines */
+  --line-tag: #ebebeb;
+
+  /* card colours */
+  --card-yellow: #e9c46a;
+
+  /* shape */
+  --radius-card: 16px;
+  --radius-chip: 16px;
+  --radius-pill: 28px;
+
+  /* accent */
+  --chat-accent-bg: #e4f8f3;
+  --chat-accent-line: #274d45;
+
+  /* states and motion */
+  --surface-hover: #f1f4f3;
+  --danger-bg: #fdecea;
+  --danger-ink: #8a2a1f;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 180ms;
+
+  /* the board and what floats on it */
+  --canvas-green: #175347;
+  --on-canvas: #ffffff;
+  --outline-pill: rgba(255, 255, 255, 0.48);
+  --line-divider: #eaeaea;
+  --card-blue: #90dbf4;
+  --radius-bar: 16px;
+  --toolbar-btn-radius: 12px;
+  --shadow-toolbar: 0 1px 2px rgb(0 0 0 / 0.1), 0 10px 28px rgb(0 0 0 / 0.245);
+  --loupe-line: #8fc7b6;
+  --loupe-ink: #274d45;
+
+  /* extension only */
+  --passage-lh: 21px;
+  --count-lh: 20px;
+  --send-icon: 10.5px; /* the visible height of the word "Send" at --btn-size */
+  --radius-thumb: 8px;
+  --btn-h: 36px;
+  --btn-size: 14px;
+  --outline: #dcdcdc; /* button edges on white */
+  --highlight: rgb(233 196 106 / 0.24); /* a softer wash than on the page (styles/highlights.css) */
+}

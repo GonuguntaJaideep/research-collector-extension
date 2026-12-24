@@ -1,0 +1,114 @@
+/* The side panel is a flat white sheet: outlined cards, and one filled button for sending.
+   Shared values live in tokens.css. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+html { background: var(--surface); }
+body {
+  display: flex; flex-direction: column; gap: 16px;
+  margin: 0; padding: 20px 16px 0; overflow: hidden;
+  color: var(--ink-body);
+  font: 400 var(--note-body-size)/var(--note-body-lh) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+p, h1, blockquote, figure, ul { margin: 0; }
+::selection { background: color-mix(in srgb, var(--chat-accent-line) 26%, transparent); }
+
+/* ---- header: the name, the way out, and the count under the name ---- */
+/* like the bottom section, it ends in a line exactly where the list slides under it */
+header { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 2px; margin: 0 -16px -16px; padding: 0 16px 16px; border-bottom: 1px solid var(--line-divider); }
+h1 { color: var(--ink-title); font-size: var(--note-heading-size); font-weight: 600; line-height: var(--note-heading-lh); letter-spacing: var(--note-heading-track); }
+/* the button is taller than the heading; pulling it in keeps the count exactly 2px below the name */
+#close { margin: -6px 0; }
+#close .icon { width: 20px; height: 20px; }
+#count { grid-column: 1; color: var(--ink-meta); font-size: var(--btn-size); line-height: var(--count-lh); font-variant-numeric: tabular-nums; }
+
+/* messages are outlined like the cards */
+.note { padding: 12px 16px; border: 1px solid var(--line-divider); border-radius: var(--radius-card); background: var(--surface); font-size: var(--note-small-size); line-height: var(--note-small-lh); }
+.note-err { border-color: transparent; background: var(--danger-bg); color: var(--danger-ink); }
+.link { display: block; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--link-blue); font: 500 var(--note-small-size)/var(--note-small-lh) var(--font-sans); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- the tray: every saved passage, this page's first ---- */
+/* it scrolls without a scrollbar, and runs to the panel's edges */
+main { flex: 1; min-height: 0; margin: 0 -16px; padding: 16px; overflow-y: auto; scrollbar-width: none; }
+main > .note { margin-bottom: 8px; }
+ul { display: flex; flex-direction: column; gap: 8px; padding: 0; list-style: none; }
+
+/* one passage, one outlined card */
+.card { position: relative; padding: 14px 44px 14px 16px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--line-divider); }
+.card.new { animation: rise 260ms var(--ease-out) backwards; }
+/* three lines is enough to recognise a passage; the rest opens on request */
+blockquote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; font-size: var(--btn-size); line-height: var(--passage-lh); }
+.card.open blockquote { display: block; }
+/* the words keep a faint trace of the yellow they wear on the page */
+mark { background: var(--highlight); color: inherit; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* a collected image: shown whole, on a quiet backing */
+.preview { display: block; width: 100%; height: 140px; object-fit: contain; border-radius: var(--radius-thumb); background: var(--surface-hover); }
+.broken { display: grid; place-items: center; height: 64px; border-radius: var(--radius-thumb); background: var(--surface-hover); color: var(--ink-meta); font-size: var(--note-small-size); }
+figcaption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin-top: 8px; color: var(--ink-title); font-size: var(--note-small-size); line-height: var(--note-small-lh); }
+
+.more { display: block; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--ink-meta); font: 500 var(--note-small-size)/var(--note-small-lh) var(--font-sans); cursor: pointer; }
+.more:hover { color: var(--ink-body); text-decoration: underline; text-underline-offset: 2px; }
+
+/* where the passage came from: one link under a hairline */
+.source { display: block; margin: 10px -28px 0 0; padding-top: 8px; border-top: 1px solid var(--line-divider); color: var(--ink-meta); font-size: var(--note-small-size); line-height: var(--note-small-lh); text-decoration: none; }
+.source-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-title); font-weight: 500; }
+.source-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-variant-numeric: tabular-nums; }
+.source-domain { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source[href] .source-domain { color: var(--link-blue); }
+/* the time keeps to the card's bottom right corner */
+.source-meta time { flex: none; margin-left: auto; }
+.source[href]:hover .source-title, .source[href]:hover .source-domain { text-decoration: underline; text-underline-offset: 2px; }
+.more:focus-visible, .source:focus-visible { outline: 2px solid var(--chat-accent-line); outline-offset: 2px; border-radius: 4px; }
+.remove { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-meta); cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+.remove:hover { background: var(--danger-bg); color: var(--danger-ink); }
+.remove:active { transform: scale(.92); }
+.remove:focus-visible { outline: 2px solid var(--chat-accent-line); outline-offset: 1px; }
+
+/* ---- nothing collected yet: an empty slot ---- */
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 172px; padding: 24px 32px; border: 2px dashed var(--line-divider); border-radius: var(--radius-card); color: var(--ink-title); text-align: center; text-wrap: balance; animation: rise 260ms var(--ease-out) backwards; }
+.empty-mark { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--radius-card); background: var(--chat-accent-bg); color: var(--chat-accent-line); }
+
+/* ---- the bottom section: white, with a line where the list slides under it ---- */
+/* pulled up over the body's gap, so the line is exactly where the cards are cut off */
+.bar { display: flex; flex-direction: column; gap: 12px; margin: -16px -16px 0; padding: 16px; border-top: 1px solid var(--line-divider); background: var(--surface); }
+
+/* ---- buttons: a pill to select, a filled pill to send ---- */
+.actions { display: flex; align-items: center; gap: 8px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: var(--btn-h); padding: 0 16px; border: 1px solid var(--outline); background: var(--surface); color: var(--ink-body); font: 500 var(--btn-size)/20px var(--font-sans); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+.btn:hover:not(:disabled) { background: var(--surface-hover); }
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn:disabled { cursor: default; }
+.btn:focus-visible, .link:focus-visible { outline: 2px solid var(--chat-accent-line); outline-offset: 2px; }
+.btn-pill { border-radius: var(--radius-pill); }
+.btn-main { border-color: var(--canvas-green); color: var(--canvas-green); }
+.btn-send { border-color: var(--canvas-green); background: var(--canvas-green); color: var(--on-canvas); }
+.btn-send:hover:not(:disabled) { background: var(--chat-accent-line); }
+.actions .btn-send { margin-left: auto; }
+.btn-main:disabled, .btn-send:disabled { opacity: .45; }
+.icon { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* the paper plane stands exactly as tall as the word beside it */
+.icon-send { width: var(--send-icon); height: var(--send-icon); stroke-width: 3; }
+.btn-main .icon-stop, .btn-main.on .icon-start { display: none; }
+.btn-main.on .icon-stop { display: block; }
+.btn-main.on { border-color: var(--danger-ink); color: var(--danger-ink); }
+.icon-ant { fill: currentColor; stroke: none; }
+.btn-icon { width: var(--btn-h); padding: 0; border-radius: var(--radius-card); }
+.btn-round { flex: none; border-radius: 50%; color: var(--ink-meta); }
+
+/* ---- one-time setup ---- */
+.setup { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--line-divider); border-radius: var(--radius-card); background: var(--surface); font-size: var(--note-small-size); line-height: var(--note-small-lh); }
+.setup h2 { margin: 0; color: var(--ink-title); font-size: var(--btn-size); font-weight: 600; line-height: var(--passage-lh); }
+.setup label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-meta); }
+.setup input, .setup select { width: 100%; height: var(--btn-h); padding: 0 12px; border: 1px solid var(--outline); border-radius: var(--radius-thumb); background: var(--surface); color: var(--ink-body); font: 400 var(--btn-size)/20px var(--font-sans); }
+.setup input:focus-visible, .setup select:focus-visible { outline: 2px solid var(--chat-accent-line); outline-offset: 1px; }
+.setup-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.empty-mark .icon { width: 28px; height: 28px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

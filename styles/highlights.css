@@ -1,0 +1,16 @@
+/* The app's card yellow (--card-yellow #e9c46a), see-through so text stays readable on
+   light and dark sites. Written out in full: this file is added to other people's pages,
+   where we don't define variables. */
+::highlight(research-collector) {
+  background-color: rgb(233 196 106 / 0.45);
+}
+
+/* Collected pictures: the same yellow as an outline, drawn inside so nothing clips it. */
+img[data-research-collected] {
+  outline: 4px solid #e9c46a !important;
+  outline-offset: -4px !important;
+}
+
+html[data-research-collecting] img {
+  cursor: copy !important;
+}
